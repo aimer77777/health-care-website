@@ -14,6 +14,7 @@ import { faPen } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { imageDownloadDescriptions } from "./image-download-descriptions";
 
 type Props = {
   className?: string;
@@ -127,15 +128,38 @@ export default function DownloadPanel({
           </thead>
           <tbody>
             {
-              downloads.map((download) => (
+              downloads.map((download) => {
+                const description = isAdmin ? undefined : imageDownloadDescriptions[download.id];
+                const originalId = `download-image-${download.id}`;
+                return (
                 <tr key={download.id} className="border-t">
                   <td className="px-3 md:px-6 py-3 md:ps-10 ps-5 text-nowrap">{trans(download.column)}</td>
-                  <td className="px-3 md:px-6 py-3 max-md:pe-5 text-nowrap">
-                    <Link href={download.downloadUrl} className="link" target="_blank" title={trans("download_new_window")}>
+                  <td className="px-3 md:px-6 py-3 max-md:pe-5 break-words">
+                    <Link id={description ? originalId : undefined} href={download.downloadUrl} className="link" target="_blank">
                       {isEn ? download.titleEn : download.title}
                       {download.fileExtension && `（${download.fileExtension}）`}
                       <span className="sr-only">（{trans("download_new_window")}）</span>
                     </Link>
+                    {description && (
+                      <details className="mt-2">
+                        <summary className="link w-fit cursor-pointer">
+                          {isEn ? "Read the text description" : "閱讀圖片文字說明"}<span className="sr-only">：<span lang={description.lang}>{description.title}</span></span>
+                        </summary>
+                        <div className="mt-2 space-y-2 readable-content">
+                          <div lang={description.lang} className="space-y-2">
+                            <p className="font-bold">{description.title}</p>
+                            {description.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                          </div>
+                          <a href={`#${originalId}`} className="link">{isEn ? "Back to the original image download" : "返回原圖下載連結"}</a>
+                        </div>
+                      </details>
+                    )}
+                    {!isAdmin && download.id === 5 && download.fileExtension === "DOCX" && (
+                      <a href="/accessible-attachments/attachment-26.odt" className="link block mt-1"
+                        download={`${isEn ? download.titleEn : download.title}.odt`}>
+                        {isEn ? download.titleEn : download.title}（ODT）
+                      </a>
+                    )}
                   </td>
                   <td className={`px-3 md:px-6 py-3 ${isAdmin ? "max-md:pe-5" : "md:pe-10"} max-md:hidden text-nowrap`}>
                     {download.releasedDateString}
@@ -152,7 +176,8 @@ export default function DownloadPanel({
                     </>
                   }
                 </tr>
-              ))
+                );
+              })
             }
           </tbody>
         </table>

@@ -52,6 +52,7 @@ export default async function CarouselPage(props: Props) {
 
   const isEn = params.locale === "en";
   const pageTitle = getCarouselTitle(viewModel, params.locale);
+  const hasBannerDescription = idNum === 24;
 
   return (
     <>
@@ -61,7 +62,7 @@ export default async function CarouselPage(props: Props) {
       </div>
       <hr className="my-3" />
       <div className="w-full max-w-[60rem]">
-        <Link href={viewModel.imageUrl} target="_blank" title={isEn ? "Open full-size image in a new window" : "另開新視窗檢視完整圖片"}>
+        <Link id={hasBannerDescription ? "banner-image" : undefined} href={viewModel.imageUrl} target="_blank">
           <Image
             src={viewModel.imageUrl}
             alt={isEn ? `Homepage banner: ${pageTitle}` : `首頁橫幅：${pageTitle}`}
@@ -70,8 +71,25 @@ export default async function CarouselPage(props: Props) {
           />
           <span className="sr-only">{isEn ? "Opens in a new window" : "另開新視窗"}</span>
         </Link>
+        {hasBannerDescription && (
+          <a className="link" href="#banner-description">
+            {isEn ? "Read the banner text description" : "閱讀橫幅文字說明"}
+          </a>
+        )}
       </div>
       <QuillViewer value={isEn ? viewModel.contentEn : viewModel.content} imageAlt={`${pageTitle}圖片`} newWindowText={isEn ? "Opens in a new window" : "另開新視窗"} />
+      {hasBannerDescription && (
+        <section id="banner-description" tabIndex={-1} lang="zh-Hant"
+          className="mt-6 space-y-3 rounded-lg border p-4 readable-content">
+          <h2>拒絕職場霸凌，共創友善職場（橫幅文字說明）</h2>
+          <p>職場霸凌指同仁執行職務時，利用職務或權勢等不對等關係，逾越業務上必要且合理的範圍，持續以冒犯、威脅、冷落、孤立、侮辱或其他不當言行侵害他人身心健康。</p>
+          <p>圖中列出言語攻擊、人際排擠、工作刁難、公開貶抑和心理壓力。例如嘲諷辱罵、排除在必要資訊之外、刻意過度派工或不派工、當眾否定專業，以及恐嚇或不當施壓。上述行為持續發生時，可能構成職場霸凌。</p>
+          <p>遇到霸凌可保留對話、電子郵件及文件等紀錄，尋求信任的同事或主管協助，向校內窗口申訴，必要時尋求心理或其他專業協助。</p>
+          <p>校內申訴窗口為人事室第三組，分機 57778，信箱 <a className="link" href="mailto:ncupay3@g.ncu.edu.tw">ncupay3@g.ncu.edu.tw</a>。窗口提供保密、專業與公正的協助。</p>
+          <p><a className="link" href="https://reurl.cc/2aX449">觀看職場霸凌防治教育訓練影片</a></p>
+          <a className="link" href="#banner-image">返回原始橫幅</a>
+        </section>
+      )}
     </>
   );
 }

@@ -38,7 +38,17 @@ blockquote::before {
   @apply text-amber-950 underline;
 }
 
-:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+.more-results-link {
+  @apply ms-auto mt-4 flex w-fit items-center gap-2 rounded px-2 py-1;
+}
+
+.more-results-link:focus-visible {
+  @apply bg-blue-50 text-blue-950;
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+:where(a, button, input, select, summary, textarea, [tabindex]):focus-visible {
   outline: 3px solid #1d4ed8;
   outline-offset: 3px;
   border-radius: 0.25rem;

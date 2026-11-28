@@ -13,7 +13,8 @@ const usecase = new ViewCountUsecase(new ViewCountRepoImpl());
 
 export default function Footer() {
   const trans = useTranslations("Home");
-  const isEnglish = useLocale() === "en";
+  const locale = useLocale();
+  const isEnglish = locale === "en";
   const symbol = useTranslations("Symbol");
 
   const [view, setView] = useState<number>(0);
@@ -54,7 +55,7 @@ export default function Footer() {
           </p>
         </div>
         <div>
-          <p><Link href="/sitemap" className="link">{trans("sitemap")}</Link></p>
+          <p><a href={`/${locale}/sitemap`} className="link">{trans("sitemap")}</a></p>
           <p><Link href="/privacy" className="link">{trans("privacy")}</Link></p>
           <p>{trans("copyright")} © {trans("copyright_content")}</p>
           <p lang={isEnglish ? undefined : "en"}>National Central University - Health Center</p>

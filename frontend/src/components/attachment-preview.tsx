@@ -10,6 +10,8 @@ type Props = {
   attachments?: AttachmentEntity[];
 };
 
+const openDocumentAttachmentIds = new Set([26, 284, 321]);
+
 export default async function AttachmentPreview ({
   className,
   label,
@@ -31,12 +33,19 @@ export default async function AttachmentPreview ({
           {
             attachments.map((entity, index) => {
               const viewModel = new AttachmentViewModel(entity);
+              const hasOpenDocument = openDocumentAttachmentIds.has(entity.id) && /\.docx$/i.test(entity.filename);
               return (
                 <Table.Row key={index} align="center">
                   <Table.Cell>
                     <Link href={viewModel.url} className="link">
                       {viewModel.filename}
                     </Link>
+                    {hasOpenDocument && (
+                      <a href={`/accessible-attachments/attachment-${entity.id}.odt`}
+                        className="link block mt-1" download={entity.filename.replace(/\.docx$/i, ".odt")}>
+                        {entity.filename.replace(/\.docx$/i, "（ODT）")}
+                      </a>
+                    )}
                   </Table.Cell>
                   <Table.Cell>{viewModel.uploadedDate}</Table.Cell>
                 </Table.Row>

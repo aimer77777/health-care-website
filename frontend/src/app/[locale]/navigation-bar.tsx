@@ -144,9 +144,9 @@ export default function NavigationBar() {
           <Link href="/page/download_area" className="text-amber-950 text-nowrap rounded-full px-3 py-1 hover:bg-black/5">
             {homeTrans("download_area")}
           </Link>
-          <Link href="/sitemap" className="text-amber-950 text-nowrap rounded-full px-3 py-1 hover:bg-black/5">
+          <a href={`/${pageLocale}/sitemap`} className="text-amber-950 text-nowrap rounded-full px-3 py-1 hover:bg-black/5">
             {homeTrans("sitemap")}
-          </Link>
+          </a>
         </div>
       </div>
 
