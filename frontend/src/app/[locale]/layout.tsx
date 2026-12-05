@@ -18,7 +18,7 @@ export default async function RootLayout({
   return (
     <NextIntlClientProvider messages={messages}>
       <PageLanguage />
-      <a href="#main-content" className="skip-link">{accessibilityTrans("skip_to_content")}</a>
+      <a id="skip-to-content" href="#main-content" className="skip-link">{accessibilityTrans("skip_to_content")}</a>
       <RouteAnnouncer />
       <div style={{ minHeight: "calc(100vh)" }}>
         <NavigationBar />

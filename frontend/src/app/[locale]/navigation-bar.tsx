@@ -35,7 +35,10 @@ export default function NavigationBar() {
 
   const closeDrawer = useCallback(() => {
     setIsDrawerOpen(false);
-    window.requestAnimationFrame(() => menuButtonRef.current?.focus());
+    window.requestAnimationFrame(() => {
+      // Restore focus on dismissal unless navigation already moved it.
+      if (document.activeElement === document.body) menuButtonRef.current?.focus();
+    });
   }, []);
 
   useEffect(() => {

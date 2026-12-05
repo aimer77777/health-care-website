@@ -29,7 +29,7 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer id="footer" className="bg-amber-400 py-8 px-4 text-gray-950">
+    <footer id="footer" tabIndex={-1} className="bg-amber-400 py-8 px-4 text-gray-950">
       <a href="#footer" accessKey="z" className="accesskey-anchor">::: {trans("accesskey_z")}</a>
       <div className="flex flex-col lg:flex-row lg:mx-auto gap-x-10 gap-y-5 lg:items-center justify-between lg:justify-center">
         <div>
