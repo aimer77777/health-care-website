@@ -41,10 +41,10 @@ export class CarouselResponse extends CarouselEntity {
     constructor(json: any) {
         super({
             id: json.id,
-            title: json.title,
-            titleEn: json.title_en,
-            content: json.content,
-            contentEn: json.content_en,
+            title: json.title ?? "",
+            titleEn: json.title_en ?? "",
+            content: json.content ?? "",
+            contentEn: json.content_en ?? "",
             visibility: json.visibility,
             createdTime: new Date(json.created_time),
             updatedTime: new Date(json.updated_time),

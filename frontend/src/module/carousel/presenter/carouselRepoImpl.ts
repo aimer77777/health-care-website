@@ -22,7 +22,7 @@ export default class CarouselRepoImpl implements CarouselRepo {
         if (response.status !== 200)
             return Promise.reject(new Error(response.data));
 
-        return (response.data["data"] as Array<any>).map((carousel) => new CarouselEntity(carousel));
+        return (response.data["data"] as Array<any>).map((carousel) => new CarouselResponse(carousel));
     }
 
     async get(id: number): Promise<CarouselEntity> {
