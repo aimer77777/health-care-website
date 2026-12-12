@@ -1,4 +1,7 @@
 import "@radix-ui/themes/styles.css";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import Image from "next/image";
 import NavigationBar from "./navigation-bar";
 import Footer from "./footer";
 import { NextIntlClientProvider } from "next-intl";
@@ -6,6 +9,10 @@ import { getMessages, getTranslations } from "next-intl/server";
 import PageLanguage from "@/components/page-language";
 import Breadcrumbs from "./breadcrumbs";
 import RouteAnnouncer from "./route-announcer";
+
+const badgePath = "/accessibility-aaa.jpg";
+// Display the badge only when the official image is included in public/.
+const hasAccessibilityBadge = existsSync(join(process.cwd(), "public", badgePath));
 
 export default async function RootLayout({
   children,
@@ -28,7 +35,20 @@ export default async function RootLayout({
           {children}
         </main>
       </div>
-      <Footer />
+      <Footer>
+        {hasAccessibilityBadge && (
+          <a href="https://accessibility.moda.gov.tw/Applications/Detail?category=20261116021814" className="inline-block">
+            <Image
+              src={badgePath}
+              alt={accessibilityTrans("aaa_badge_alt")}
+              width={88}
+              height={31}
+              className="w-[88px] h-[31px] max-w-none"
+              unoptimized
+            />
+          </a>
+        )}
+      </Footer>
     </NextIntlClientProvider>
   );
 }

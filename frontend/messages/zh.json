@@ -308,6 +308,7 @@
         "table_delete": "刪除（立即生效）"
     },
     "Accessibility": {
+        "aaa_badge_alt": "通過AAA無障礙網頁檢測",
         "page_changed": "頁面已切換：{title}",
         "skip_to_content": "跳至主要內容",
         "main_content": "主要內容區"

@@ -227,6 +227,7 @@
         "download_new_window": "Download file; opens a new window"
     },
     "Accessibility": {
+        "aaa_badge_alt": "Passed AAA web accessibility testing",
         "page_changed": "Page changed: {title}",
         "skip_to_content": "Skip to main content",
         "main_content": "Main content"

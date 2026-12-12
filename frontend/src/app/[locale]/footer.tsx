@@ -11,7 +11,7 @@ import { useEffect, useState } from "react";
 
 const usecase = new ViewCountUsecase(new ViewCountRepoImpl());
 
-export default function Footer() {
+export default function Footer({ children }: { children: React.ReactNode }) {
   const trans = useTranslations("Home");
   const locale = useLocale();
   const isEnglish = locale === "en";
@@ -59,6 +59,7 @@ export default function Footer() {
           <p><Link href="/privacy" className="link">{trans("privacy")}</Link></p>
           <p>{trans("copyright")} © {trans("copyright_content")}</p>
           <p lang={isEnglish ? undefined : "en"}>National Central University - Health Center</p>
+          {children}
         </div>
       </div>
     </footer>
